@@ -1,0 +1,30 @@
+{
+  "name": "auttickn",
+  "version": "0.4.0",
+  "description": "Turn a feature of a web app into a narrated tutorial video, from the app's own code, through the auttickn MCP.",
+  "author": {
+    "name": "Diego Alexsander",
+    "url": "https://github.com/diego-alexsander"
+  },
+  "homepage": "https://auttickn.com",
+  "repository": "https://github.com/diego-alexsander/auttickn-skill",
+  "license": "Apache-2.0",
+  "keywords": ["tutorial", "video", "documentation", "onboarding", "agent-skills", "mcp"],
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "auttickn",
+    "shortDescription": "Tutorial videos from your code",
+    "longDescription": "Turn a feature of a web app into a narrated tutorial video, from the app's own code, through the auttickn MCP. Your coding agent reads the repository and declares the path a viewer should see. auttickn replays it on the published app, reports the first step that failed, then records and narrates the video, with an article and one screenshot per step.",
+    "developerName": "Diego Alexsander",
+    "category": "Developer Tools",
+    "capabilities": [],
+    "websiteURL": "https://auttickn.com",
+    "supportURL": "https://auttickn.com/contact/",
+    "privacyPolicyURL": "https://auttickn.com/privacy",
+    "termsOfServiceURL": "https://auttickn.com/terms",
+    "defaultPrompt": ["Create a tutorial video for the checkout flow."],
+    "composerIcon": "./assets/logo-auttickn-skill.png",
+    "logo": "./assets/logo-auttickn-skill.png"
+  }
+}
