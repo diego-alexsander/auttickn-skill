@@ -23,6 +23,8 @@
     "supportURL": "https://auttickn.com/contact/",
     "privacyPolicyURL": "https://auttickn.com/privacy",
     "termsOfServiceURL": "https://auttickn.com/terms",
-    "defaultPrompt": ["Create a tutorial video for the checkout flow."]
+    "defaultPrompt": ["Create a tutorial video for the checkout flow."],
+    "composerIcon": "./assets/logo-auttickn-skill.png",
+    "logo": "./assets/logo-auttickn-skill.png"
   }
 }
