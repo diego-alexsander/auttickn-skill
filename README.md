@@ -1,6 +1,7 @@
 # auttickn skill
 
 [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
+[![skills.sh](https://skills.sh/b/diego-alexsander/auttickn-skill)](https://skills.sh/diego-alexsander/auttickn-skill)
 
 An Agent Skill that turns a feature of a web app into a narrated tutorial video,
 from the app's own code. Your coding agent reads the repository and declares the
@@ -26,12 +27,16 @@ on its own.
 ## Try it in two steps
 
 1. **Create an account** (free Evaluation: 2 tutorials, no card):
-   [app.auttickn.com/register](https://app.auttickn.com/register?utm_source=github&utm_medium=readme&utm_campaign=b-porta2&utm_content=readme-top)
+   [app.auttickn.com/register](https://app.auttickn.com/register?utm_source=github&utm_medium=readme&utm_campaign=gtm-dez-26&utm_content=readme-top)
 2. **Install the skill** and **connect the MCP** (below), then ask your agent:
 
    > Create a tutorial video for the checkout flow.
 
 ## Install
+
+What has been tested so far: the one-line command below copies the skill to
+`~/.agents/skills/auttickn/`. Loading the skill in each agent and the Claude
+Code plugin commands follow each agent's docs and are not tested yet.
 
 ### Claude Code
 
@@ -106,8 +111,13 @@ Without that, Kiro CLI adds the `stub` scope and the server answers
 
 ## Get started
 
-[Create a free account](https://app.auttickn.com/register?utm_source=github&utm_medium=readme&utm_campaign=b-porta2&utm_content=readme-bottom):
+[Create a free account](https://app.auttickn.com/register?utm_source=github&utm_medium=readme&utm_campaign=gtm-dez-26&utm_content=readme-bottom):
 2 tutorials, no card.
+
+## Privacy and support
+
+- Privacy policy: [auttickn.com/privacy](https://auttickn.com/privacy)
+- Support: [diego@auttickn.com](mailto:diego@auttickn.com)
 
 ## License
 
