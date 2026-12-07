@@ -26,7 +26,7 @@ on its own.
 
 ## Try it in two steps
 
-1. **Create an account** (free Evaluation: 2 tutorials, no card):
+1. **Create an account** (free evaluation: 2 tutorials, no card):
    [app.auttickn.com/register](https://app.auttickn.com/register?utm_source=github&utm_medium=readme&utm_campaign=gtm-dez-26&utm_content=readme-top)
 2. **Install the skill** and **connect the MCP** (below), then ask your agent:
 
@@ -73,7 +73,7 @@ load it from their skills folder: copy `skills/auttickn/` there.
 ## Connect the MCP
 
 The skill talks to the auttickn MCP at `https://api.auttickn.com/mcp`.
-Connect it with OAuth (any plan, the free Evaluation included) or with an
+Connect it with OAuth (any plan, the free evaluation included) or with an
 organization API key (Pro).
 
 With OAuth, request the scopes `auttickn:mcp` and `offline_access`. In Kiro CLI,
