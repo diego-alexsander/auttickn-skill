@@ -1,0 +1,15 @@
+{
+  "name": "auttickn",
+  "version": "0.4.0",
+  "description": "Turn a feature of a web app into a narrated tutorial video, from the app's own code, through the auttickn MCP.",
+  "mcpServers": {
+    "auttickn": {
+      "url": "https://api.auttickn.com/mcp",
+      "type": "http",
+      "oauth": {
+        "enabled": true,
+        "scopes": ["auttickn:mcp", "offline_access"]
+      }
+    }
+  }
+}

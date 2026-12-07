@@ -1,7 +1,7 @@
 {
   "name": "auttickn",
   "displayName": "auttickn",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "Turn a feature of a web app into a narrated tutorial video, from the app's own code, through the auttickn MCP.",
   "author": {
     "name": "Diego Alexsander",
@@ -9,5 +9,5 @@
   },
   "repository": "https://github.com/diego-alexsander/auttickn-skill",
   "license": "Apache-2.0",
-  "keywords": ["tutorial", "video", "documentation", "mcp"]
+  "keywords": ["tutorial", "video", "documentation", "onboarding", "agent-skills", "mcp"]
 }

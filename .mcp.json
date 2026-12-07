@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "auttickn": {
+      "type": "http",
+      "url": "https://api.auttickn.com/mcp",
+      "oauth": {
+        "scopes": "auttickn:mcp offline_access"
+      }
+    }
+  }
+}
