@@ -1,26 +1,26 @@
 ---
 name: auttickn
-description: Turn a feature of a web app into a narrated tutorial video with auttickn, from the app's own code. Use when the user wants a tutorial, demo or help-center video of a flow in an app whose repository you can read, or mentions auttickn. Covers onboarding the app (Convenções do app), declaring the Caminho from the code, the Validação loop, the Roteiro and the Gravação, through the auttickn MCP.
+description: Turn a feature of a web app into a narrated tutorial video with auttickn, from the app's own code. Use when the user wants a tutorial, demo or help-center video of a flow in an app whose repository you can read, or mentions auttickn. Covers onboarding the app (app conventions), declaring the path from the code, the validation loop, the script and the recording, through the auttickn MCP.
 ---
 
 # auttickn: tutorial videos from the code
 
 You read the app's repository and declare the exact path a viewer should see
-(the **Caminho**). auttickn does not decide anything: it replays your Caminho
-on the published app (the **Ambiente**), tells you the **first** target that
+(the **path**). auttickn does not decide anything: it replays your path
+on the published app (the **environment**), tells you the **first** target that
 failed, and, once it passes, records the video and narrates it.
 
 You need the auttickn MCP connected (`/mcp`, with OAuth or an organization API
-key). OAuth works on every plan, the free Evaluation included; an organization
+key). OAuth works on every plan, the free evaluation included; an organization
 API key needs Pro.
 
 ## 0. Account and connection
 
-If the MCP tools (`list_environments`, `validate_caminho`, …) are not
+If the MCP tools (`list_environments`, `validate_path`, …) are not
 available, stop and tell the user:
 
-1. They need an auttickn account. It is free: the Evaluation covers 2
-   Tutoriais, no card. Create it at https://app.auttickn.com/register.
+1. They need an auttickn account. It is free: the free evaluation covers 2
+   tutorials, no card. Create it at https://app.auttickn.com/register.
 2. Then connect the auttickn MCP with OAuth, requesting the scopes
    `auttickn:mcp offline_access` (in Kiro CLI, set `"oauthScopes"` to those
    two; otherwise it adds `stub` and the server answers `invalid_scope`).
@@ -30,27 +30,27 @@ Continue once they say it is connected and the tools show up.
 ## Rules
 
 - Never ask for, read, print or send app credentials. The login is stored in the
-  Ambiente by a person in the auttickn web app (Settings → Environments, or the
+  environment by a person in the auttickn web app (Settings → Environments, or the
   `credentialsUrl` link); you only describe the login form.
 - Declare from the code. Do not guess from screenshots of other apps.
 - Mark `commits: true` on the click that saves, sends, pays, publishes or
-  deletes. It is not executed in a Validação, only once in the Gravação.
-- Validações cost: 3 free per Tutorial, the 4th reserves the Tutorial's credit,
-  10 is the hard limit. Fix the Caminho from the report before sending again.
-  The credit comes from the account: the Evaluation (2 Tutoriais, once), a
-  Pack or Pro. The 3rd `propose_script` and `record_tutorial` use the same one.
+  deletes. It is not executed in a validation, only once in the recording.
+- Validations cost: 3 free per tutorial, the 4th reserves the tutorial's credit,
+  10 is the hard limit. Fix the path from the report before sending again.
+  The credit comes from the account: the free evaluation (2 tutorials, once), a
+  pack or Pro. The 3rd `propose_script` and `record_tutorial` use the same one.
 - When a tool answers `reason: purchase_required`, the account has no credits
   left: give the user the `purchaseUrl` and stop. Do not retry until they say
-  they bought a Pack or Pro.
+  they bought a pack or Pro.
 - When a tool answers `reason: email_unverified`, the user must verify their
-  email (the link is in their inbox) before a 2nd Tutorial or before getting
+  email (the link is in their inbox) before a 2nd tutorial or before getting
   the files: tell them, wait for them to confirm, then call the tool again.
 
 ## 1. Onboarding the app (once per app)
 
-1. `list_environments`. Pick the Ambiente for the app (production, staging or a
+1. `list_environments`. Pick the environment for the app (production, staging or a
    preview, published and public; no localhost, no VPN). It needs a `projectId`
-   to keep Convenções. Create one only when none fits; calling
+   to keep app conventions. Create one only when none fits; calling
    `create_environment` again makes another project.
    If the list is empty or none fits:
    - read in the repository the published URL of the app (deploy config, env
@@ -59,14 +59,14 @@ Continue once they say it is connected and the tools show up.
      be a dev one;
    - `create_environment` with `url`, `loginUrl` when there is a login, and
      `projectName` (the app name). Leave `disposable` out unless the user says
-     the environment is disposable: with it, the Validação also runs the
+     the environment is disposable: with it, the validation also runs the
      actions that save data. Never send a username or password.
    If the app has a login and `hasCredentials` is false, give the user the
    `credentialsUrl` from `create_environment` (or Settings → Environments in
-   the auttickn web app for an existing Ambiente), ask them to save the login
-   there, and wait for them to confirm before the first Validação.
+   the auttickn web app for an existing environment), ask them to save the login
+   there, and wait for them to confirm before the first validation.
    If `credentialsRefused` is true, the site refused the stored login at the
-   last attempt: Validações and the Gravação are blocked (409) until the user
+   last attempt: validations and the recording are blocked (409) until the user
    updates it there (the list shows "Login refused, update it").
 2. `get_conventions` for that project. If they exist, read them and skip to 2.
 3. Otherwise discover them in the repository, and confirm with the user (the PM
@@ -85,12 +85,12 @@ Continue once they say it is connected and the tools show up.
      items, translated labels), lists whose order changes, modals and drawers.
 4. `save_conventions`. Each save is a new version; keep them short and factual.
 
-## 2. Declaring a Tutorial
+## 2. Declaring a tutorial
 
-1. Agree with the user on the **Passos**: what the video shows, in order, in the
-   user's words (one action or one screen per Passo).
+1. Agree with the user on the **steps**: what the video shows, in order, in the
+   user's words (one action or one screen per step).
 2. `create_tutorial` with `featureName`, `environmentId` and `steps`.
-3. Write the Caminho from the code, one action per interaction, in order:
+3. Write the path from the code, one action per interaction, in order:
 
 ```json
 { "op": "click", "stepIndex": 0,
@@ -100,9 +100,9 @@ Continue once they say it is connected and the tools show up.
 
 - `op`: `click | type | select | hover | press | scroll`; `value` for `type`
   and `select` (realistic demo data, short).
-- `stepIndex`: the Passo this action belongs to.
+- `stepIndex`: the step this action belongs to.
 - `pageUrl`: the screen where it happens; `pageUrlAfter` when it navigates.
-  Same base domain as the Ambiente. Getting these right matters: auttickn opens
+  Same base domain as the environment. Getting these right matters: auttickn opens
   `pageUrl` when the screen it is on differs.
 - `fingerprint.selectors`: the strongest selectors you found in the code, best
   first (test attribute, `id`, `name`, `href`). They are tried **before** the
@@ -113,9 +113,9 @@ Continue once they say it is connected and the tools show up.
   same role+name repeats on the screen.
 - Never send `origin` or `effect`.
 
-## 3. The Validação loop
+## 3. The validation loop
 
-1. `validate_caminho` with `tutorialId`, `commit` (the commit you read) and
+1. `validate_path` with `tutorialId`, `commit` (the commit you read) and
    `path`. Then `get_validation` with `waitSeconds: 60` until `done`.
 2. `ok` or `stopped_before_commit`: it passed; go to 4.
 3. Otherwise read the report and fix **only** the action at `ref` (`p{n}` is the
@@ -124,26 +124,26 @@ Continue once they say it is connected and the tools show up.
      as auttickn perceives it: roles, names, indexes) and the screenshot. Check
      `pageUrl` of this and the previous action, the selector, the name.
    - `covered`: it exists but something is on top (a menu, a modal, a toast).
-     Close it in the Caminho or use the Convenções to turn the widget off.
+     Close it in the path or use the app conventions to turn the widget off.
    - `action_failed`: found, but typing/selecting failed (wrong element kind,
      option not offered).
    - `navigation_failed`: the URL did not load (wrong route, blocked).
    - `login_failed`: the stored login did not work; tell the user, it does not
-     count against the Tutorial.
-   - `lost` (status) or `timeout`: send the same Caminho again.
-   If the cause was something the Convenções should have told you, update them
+     count against the tutorial.
+   - `lost` (status) or `timeout`: send the same path again.
+   If the cause was something the app conventions should have told you, update them
    with `save_conventions`.
 
-## 4. Roteiro and Gravação
+## 4. Script and recording
 
 1. Optional but recommended: `propose_script` with a one-paragraph `summary` and
-   the `intents` of each Passo (why it matters, from the code), the tone and the
-   language. Review it with the user, `edit_script` (one line per Passo),
+   the `intents` of each step (why it matters, from the code), the tone and the
+   language. Review it with the user, `edit_script` (one line per step),
    `approve_script`. Approved means frozen.
-2. `record_tutorial` with the same `commit` as the last passing Validação. The
+2. `record_tutorial` with the same `commit` as the last passing validation. The
    commits run now, once. Follow `get_job` until `completed`; give the user
-   `pageUrl` (the Tutorial page in the auttickn app) together with
-   `outputs.video`, `outputs.article` and `outputs.screenshots` (one per Passo,
+   `pageUrl` (the tutorial page in the auttickn app) together with
+   `outputs.video`, `outputs.article` and `outputs.screenshots` (one per step,
    in order). Video and article links expire in 7 days; `get_job` again mints
    new ones. If `completed` comes with `reason: email_unverified` and no
    `outputs`, give the user `pageUrl` to watch it, ask them to verify their
