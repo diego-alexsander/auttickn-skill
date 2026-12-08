@@ -2,6 +2,7 @@
 
 [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 [![skills.sh](https://skills.sh/b/diego-alexsander/auttickn-skill)](https://skills.sh/diego-alexsander/auttickn-skill)
+[![auttickn MCP connector – tool definition quality and endpoint health on Glama](https://glama.ai/mcp/connectors/com.auttickn/auttickn/badges/score.svg)](https://glama.ai/mcp/connectors/com.auttickn/auttickn)
 
 An Agent Skill that turns a feature of a web app into a narrated tutorial video,
 from the app's own code. Your coding agent reads the repository and declares the
