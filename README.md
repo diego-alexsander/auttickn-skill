@@ -5,22 +5,28 @@
 [![auttickn MCP connector – tool definition quality and endpoint health on Glama](https://glama.ai/mcp/connectors/com.auttickn/auttickn/badges/score.svg)](https://glama.ai/mcp/connectors/com.auttickn/auttickn)
 [![AllMCPs Verified](https://allmcps.com/api/badge/https-api-auttickn-com-mcp)](https://allmcps.com/mcp/https-api-auttickn-com-mcp?verify=a2c90af2-65ac-42ee-897c-93635dee344f)
 
-An Agent Skill that turns a feature of a web app into a narrated tutorial video,
-from the app's own code. Your coding agent reads the repository and declares the
-path a viewer should see. [auttickn](https://auttickn.com) replays that path on
-the published app through the auttickn MCP, tells the agent which step failed so
-it can fix it, then records and narrates the video.
+AI multiplies features. auttickn makes the docs keep up.
 
-<!-- TODO(B.2): demo video recorded by Diego goes here (agent finishes a
-     feature -> "create the tutorial" -> narrated video). Not created yet.
-     Replace this comment with the real file or link when it exists. -->
+An Agent Skill for your coding agent. It turns a feature of your web app into a
+narrated video tutorial and a help article with a screenshot of each step. The
+agent reads your repository and declares the path a viewer should see.
+[auttickn](https://auttickn.com) rehearses that path on your published app,
+tells the agent which step failed so it can fix it, then records and narrates it
+in its own cloud. No browser or recorder runs on your machine.
+
+[![A tutorial auttickn recorded on its own web app: creating a new feature](https://raw.githubusercontent.com/diego-alexsander/auttickn-skill/main/assets/tutorial-create-a-new-feature.gif)](https://public.auttickn.com/public/tutorials/gdFdyNO1M36N2ZDPKN-dM640v8uUI-e1YSPmVkHouD0?utm_source=auttickn-skill&utm_medium=readme&utm_campaign=examples&utm_content=auttickn-new-feature)
+
+*A tutorial auttickn recorded on its own web app: creating a new feature. The
+GIF has no sound; the video you get is narrated.
+[Open the narrated tutorial](https://public.auttickn.com/public/tutorials/gdFdyNO1M36N2ZDPKN-dM640v8uUI-e1YSPmVkHouD0?utm_source=auttickn-skill&utm_medium=readme&utm_campaign=examples&utm_content=auttickn-new-feature).*
 
 ## What you get
 
 For each feature you ask for:
 
-- a narrated **video** of the flow, recorded on your published app;
-- an **article** with the same steps;
+- a narrated **video** of the flow, recorded in auttickn's cloud on your
+  published app (production, staging or a preview);
+- a **help article** with the same steps;
 - one **screenshot per step**.
 
 When the UI changes, ask the agent to generate it again. Nothing is re-recorded
@@ -93,8 +99,8 @@ Without that, Kiro CLI adds the `stub` scope and the server answers
 1. The agent reads your repository and agrees with you on the steps of the video.
 2. It declares the path: one action per interaction, with the selectors it found
    in the code.
-3. auttickn replays the path on your published app and reports the first target
-   that failed. The agent fixes it and sends it again.
+3. auttickn rehearses the path on your published app, in its own cloud, and
+   reports the first step that failed. The agent fixes it and sends it again.
 4. When it passes, auttickn records the video and narrates it. Actions that save,
    send, pay or delete run once, only in the final recording.
 
@@ -105,7 +111,9 @@ Without that, Kiro CLI adds the `stub` scope and the server answers
 - **The app must be published and reachable.** Production, staging or a
   preview. Not localhost, not behind a VPN.
 - **Your login stays with you.** The agent never asks for, reads or sends app
-  credentials. You save the login yourself in the auttickn web app.
+  credentials. You save the login yourself in the auttickn web app. Email and
+  password logins run on their own. For SSO, MFA or a captcha, you sign in once
+  through a live session at the step where it stopped, and the run continues.
 - **Validations are limited.** Each tutorial has 3 free validations; the 4th
   uses the tutorial's credit, and 10 is the limit.
 - **Links expire.** Video and article links last 7 days; the agent can request
