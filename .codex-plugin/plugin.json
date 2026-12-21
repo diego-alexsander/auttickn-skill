@@ -1,7 +1,7 @@
 {
   "name": "auttickn",
   "version": "0.5.0",
-  "description": "Turn a feature of a web app into a narrated tutorial video, from the app's own code, through the auttickn MCP.",
+  "description": "Your coding agent ships the feature, auttickn records its narrated video and help article in the cloud, through the auttickn MCP.",
   "author": {
     "name": "Diego Alexsander",
     "url": "https://github.com/diego-alexsander"
@@ -14,8 +14,8 @@
   "mcpServers": "./.mcp.json",
   "interface": {
     "displayName": "auttickn",
-    "shortDescription": "Tutorial videos from your code",
-    "longDescription": "Turn a feature of a web app into a narrated tutorial video, from the app's own code, through the auttickn MCP. Your coding agent reads the repository and declares the path a viewer should see. auttickn replays it on the published app, reports the first step that failed, then records and narrates the video, with an article and one screenshot per step.",
+    "shortDescription": "Video tutorials and help articles from your code",
+    "longDescription": "Turn a feature of your web app into a narrated video tutorial and a help article with a screenshot of each step, through the auttickn MCP. Your coding agent reads the repository and declares the path a viewer should see. auttickn rehearses that path on your published app, reports the first step that failed, then records and narrates it in its own cloud. No browser or recorder runs on your machine.",
     "developerName": "Diego Alexsander",
     "category": "Developer Tools",
     "capabilities": [],

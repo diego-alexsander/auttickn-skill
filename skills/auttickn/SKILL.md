@@ -1,6 +1,6 @@
 ---
 name: auttickn
-description: Turn a feature of a web app into a narrated tutorial video with auttickn, from the app's own code. Use when the user wants a tutorial, demo or help-center video of a flow in an app whose repository you can read, or mentions auttickn. Covers onboarding the app (app conventions), declaring the path from the code, the validation loop, the script and the recording, through the auttickn MCP.
+description: Turn a feature of a web app into a narrated tutorial video and a help article with auttickn, from the app's own code. Use when the user wants a tutorial, demo or help-center video, or a help article, of a flow in an app whose repository you can read, or mentions auttickn. Covers onboarding the app (app conventions), declaring the path from the code, the validation loop, the script and the recording, through the auttickn MCP.
 ---
 
 # auttickn: tutorial videos from the code
