@@ -1,8 +1,8 @@
 {
   "name": "auttickn",
   "displayName": "auttickn",
-  "version": "0.5.0",
-  "description": "Turn a feature of a web app into a narrated tutorial video, from the app's own code, through the auttickn MCP.",
+  "version": "0.5.1",
+  "description": "Your coding agent ships the feature, auttickn records its narrated video and help article in the cloud, through the auttickn MCP.",
   "author": {
     "name": "Diego Alexsander",
     "url": "https://github.com/diego-alexsander"
