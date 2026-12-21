@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "auttickn",
-  "version": "0.5.0",
+  "version": "0.5.1",
   "description": "Your coding agent ships the feature, auttickn records its narrated video and help article in the cloud, through the auttickn MCP.",
   "author": {
     "name": "Diego Alexsander",
